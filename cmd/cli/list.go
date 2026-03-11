@@ -149,13 +149,13 @@ func runInfoCommand(templateName string) error {
 	// Get templates path
 	templatesPath, err := getTemplatesPath()
 	if err != nil {
-		return fmt.Errorf("failed to get templates path: %w", err)
+		return fmt.Errorf("failed to get templates path: %v", err)
 	}
 
 	// Get template info
 	info, err := generator.GetTemplateInfo(templatesPath, templateName)
 	if err != nil {
-		return fmt.Errorf("failed to get template info: %w", err)
+		return fmt.Errorf("failed to get template info: %v", err)
 	}
 
 	// Display template information

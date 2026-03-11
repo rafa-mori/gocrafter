@@ -89,7 +89,7 @@ func runKitGeneration(args []string, kitName, outputDir, author, license string)
 	// Initialize kit manager
 	kitManager, err := generator.NewKitManager(nil)
 	if err != nil {
-		return fmt.Errorf("failed to initialize kit manager: %w", err)
+		return fmt.Errorf("failed to initialize kit manager: %v", err)
 	}
 
 	// Create kit generator
@@ -105,7 +105,7 @@ func runKitGeneration(args []string, kitName, outputDir, author, license string)
 	// Get kit placeholders
 	placeholders, err := kitGenerator.GetKitPlaceholders(kitName)
 	if err != nil {
-		return fmt.Errorf("failed to get kit placeholders: %w", err)
+		return fmt.Errorf("failed to get kit placeholders: %v", err)
 	}
 
 	// Create placeholder values
@@ -130,7 +130,7 @@ func runKitGeneration(args []string, kitName, outputDir, author, license string)
 	prompter := prompt.NewKitPrompt()
 	additionalPlaceholders, err := prompter.PromptForPlaceholders(placeholders, placeholderValues)
 	if err != nil {
-		return fmt.Errorf("failed to prompt for placeholders: %w", err)
+		return fmt.Errorf("failed to prompt for placeholders: %v", err)
 	}
 
 	// Merge placeholders
@@ -146,12 +146,12 @@ func runKitGeneration(args []string, kitName, outputDir, author, license string)
 
 	// Validate request
 	if err := kitGenerator.ValidateGenerationRequest(req); err != nil {
-		return fmt.Errorf("generation request validation failed: %w", err)
+		return fmt.Errorf("generation request validation failed: %v", err)
 	}
 
 	// Generate project
 	if err := kitGenerator.GenerateFromKit(req); err != nil {
-		return fmt.Errorf("kit generation failed: %w", err)
+		return fmt.Errorf("kit generation failed: %v", err)
 	}
 
 	// Success message
@@ -181,7 +181,7 @@ func runTemplateGeneration(args []string, template, outputDir, configFile string
 		gl.Log("info", fmt.Sprintf("Running in quick mode with template: %s", template))
 		config, err = prompt.QuickPrompt(template)
 		if err != nil {
-			return fmt.Errorf("quick prompt failed: %w", err)
+			return fmt.Errorf("quick prompt failed: %v", err)
 		}
 	} else if template != "" && len(args) > 0 {
 		// Direct mode with template and project name
@@ -195,7 +195,7 @@ func runTemplateGeneration(args []string, template, outputDir, configFile string
 		prompter := prompt.NewInteractivePrompt()
 		config, err = prompter.Run()
 		if err != nil {
-			return fmt.Errorf("interactive prompt failed: %w", err)
+			return fmt.Errorf("interactive prompt failed: %v", err)
 		}
 	}
 
@@ -206,19 +206,19 @@ func runTemplateGeneration(args []string, template, outputDir, configFile string
 
 	// Validate configuration
 	if err := config.Validate(); err != nil {
-		return fmt.Errorf("configuration validation failed: %w", err)
+		return fmt.Errorf("configuration validation failed: %v", err)
 	}
 
 	// Get templates path
 	templatesPath, err := getTemplatesPath()
 	if err != nil {
-		return fmt.Errorf("failed to get templates path: %w", err)
+		return fmt.Errorf("failed to get templates path: %v", err)
 	}
 
 	// Create generator and generate project
 	gen := generator.NewGenerator(config, templatesPath)
 	if err := gen.Generate(); err != nil {
-		return fmt.Errorf("project generation failed: %w", err)
+		return fmt.Errorf("project generation failed: %v", err)
 	}
 
 	// Success message

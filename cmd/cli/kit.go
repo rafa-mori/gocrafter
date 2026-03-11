@@ -163,7 +163,7 @@ func runKitAddCommand(repoURL string, force bool) error {
 	// Initialize kit manager
 	kitManager, err := generator.NewKitManager(nil)
 	if err != nil {
-		return fmt.Errorf("failed to initialize kit manager: %w", err)
+		return fmt.Errorf("failed to initialize kit manager: %v", err)
 	}
 
 	// Extract kit name for force check
@@ -182,7 +182,7 @@ func runKitAddCommand(repoURL string, force bool) error {
 				Message: fmt.Sprintf("Kit '%s' already exists. Overwrite?", kitName),
 			}
 			if err := survey.AskOne(prompt, &overwrite); err != nil {
-				return fmt.Errorf("prompt failed: %w", err)
+				return fmt.Errorf("prompt failed: %v", err)
 			}
 			if !overwrite {
 				gl.Log("info", "Kit installation cancelled")
@@ -190,7 +190,7 @@ func runKitAddCommand(repoURL string, force bool) error {
 			}
 			// Remove existing kit
 			if err := kitManager.RemoveKit(kitName); err != nil {
-				return fmt.Errorf("failed to remove existing kit: %w", err)
+				return fmt.Errorf("failed to remove existing kit: %v", err)
 			}
 		}
 	} else {
@@ -204,7 +204,7 @@ func runKitAddCommand(repoURL string, force bool) error {
 
 	// Add the kit
 	if err := kitManager.AddKit(repoURL); err != nil {
-		return fmt.Errorf("failed to add kit: %w", err)
+		return fmt.Errorf("failed to add kit: %v", err)
 	}
 
 	gl.Log("info", fmt.Sprintf("Kit '%s' added successfully", kitName))
@@ -215,13 +215,13 @@ func runKitListCommand(verbose bool) error {
 	// Initialize kit manager
 	kitManager, err := generator.NewKitManager(nil)
 	if err != nil {
-		return fmt.Errorf("failed to initialize kit manager: %w", err)
+		return fmt.Errorf("failed to initialize kit manager: %v", err)
 	}
 
 	// Get all kits
 	kits, err := kitManager.ListKits()
 	if err != nil {
-		return fmt.Errorf("failed to list kits: %w", err)
+		return fmt.Errorf("failed to list kits: %v", err)
 	}
 
 	if len(kits) == 0 {
@@ -248,7 +248,7 @@ func runKitRemoveCommand(kitName string, force bool) error {
 	// Initialize kit manager
 	kitManager, err := generator.NewKitManager(nil)
 	if err != nil {
-		return fmt.Errorf("failed to initialize kit manager: %w", err)
+		return fmt.Errorf("failed to initialize kit manager: %v", err)
 	}
 
 	// Check if kit exists
@@ -264,7 +264,7 @@ func runKitRemoveCommand(kitName string, force bool) error {
 			Message: fmt.Sprintf("Are you sure you want to remove kit '%s'?", kitName),
 		}
 		if err := survey.AskOne(prompt, &confirm); err != nil {
-			return fmt.Errorf("prompt failed: %w", err)
+			return fmt.Errorf("prompt failed: %v", err)
 		}
 		if !confirm {
 			gl.Log("info", "Kit removal cancelled")
@@ -274,7 +274,7 @@ func runKitRemoveCommand(kitName string, force bool) error {
 
 	// Remove the kit
 	if err := kitManager.RemoveKit(kitName); err != nil {
-		return fmt.Errorf("failed to remove kit: %w", err)
+		return fmt.Errorf("failed to remove kit: %v", err)
 	}
 
 	return nil
@@ -284,12 +284,12 @@ func runKitUpdateCommand(kitName string) error {
 	// Initialize kit manager
 	kitManager, err := generator.NewKitManager(nil)
 	if err != nil {
-		return fmt.Errorf("failed to initialize kit manager: %w", err)
+		return fmt.Errorf("failed to initialize kit manager: %v", err)
 	}
 
 	// Update the kit
 	if err := kitManager.UpdateKit(kitName); err != nil {
-		return fmt.Errorf("failed to update kit: %w", err)
+		return fmt.Errorf("failed to update kit: %v", err)
 	}
 
 	return nil
@@ -299,7 +299,7 @@ func runKitInfoCommand(kitName string) error {
 	// Initialize kit manager
 	kitManager, err := generator.NewKitManager(nil)
 	if err != nil {
-		return fmt.Errorf("failed to initialize kit manager: %w", err)
+		return fmt.Errorf("failed to initialize kit manager: %v", err)
 	}
 
 	// Get kit information

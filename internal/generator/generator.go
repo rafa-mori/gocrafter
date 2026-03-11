@@ -34,13 +34,13 @@ func (g *Generator) Generate() error {
 
 	// Validate configuration
 	if err := g.config.Validate(); err != nil {
-		return fmt.Errorf("invalid configuration: %w", err)
+		return fmt.Errorf("invalid configuration: %v", err)
 	}
 
 	// Create output directory
 	outputPath := g.config.GetOutputPath()
 	if err := g.createOutputDirectory(outputPath); err != nil {
-		return fmt.Errorf("failed to create output directory: %w", err)
+		return fmt.Errorf("failed to create output directory: %v", err)
 	}
 
 	// Get template path
@@ -51,7 +51,7 @@ func (g *Generator) Generate() error {
 
 	// Generate project from template
 	if err := g.generateFromTemplate(templatePath, outputPath); err != nil {
-		return fmt.Errorf("failed to generate project: %w", err)
+		return fmt.Errorf("failed to generate project: %v", err)
 	}
 
 	// Post-generation tasks
@@ -131,7 +131,7 @@ func (g *Generator) processFile(sourcePath, targetPath string) error {
 	if g.shouldProcessAsTemplate(sourcePath) {
 		processedContent, err := g.processTemplate(string(content))
 		if err != nil {
-			return fmt.Errorf("failed to process template %s: %w", sourcePath, err)
+			return fmt.Errorf("failed to process template %s: %v", sourcePath, err)
 		}
 		content = []byte(processedContent)
 	}
@@ -211,17 +211,17 @@ func (g *Generator) runPostGeneration(outputPath string) error {
 
 	// Initialize Go module
 	if err := g.initGoModule(outputPath); err != nil {
-		return fmt.Errorf("failed to initialize Go module: %w", err)
+		return fmt.Errorf("failed to initialize Go module: %v", err)
 	}
 
 	// Run go mod tidy
 	if err := g.runGoModTidy(outputPath); err != nil {
-		return fmt.Errorf("failed to run go mod tidy: %w", err)
+		return fmt.Errorf("failed to run go mod tidy: %v", err)
 	}
 
 	// Format Go code
 	if err := g.formatGoCode(outputPath); err != nil {
-		return fmt.Errorf("failed to format Go code: %w", err)
+		return fmt.Errorf("failed to format Go code: %v", err)
 	}
 
 	return nil

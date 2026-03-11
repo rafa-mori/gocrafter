@@ -33,12 +33,12 @@ func (kg *KitGenerator) GenerateFromKit(req *types.GenerationRequest) error {
 	// Get kit
 	kit, err := kg.kitManager.GetKit(req.KitName)
 	if err != nil {
-		return fmt.Errorf("failed to get kit: %w", err)
+		return fmt.Errorf("failed to get kit: %v", err)
 	}
 
 	// Validate output path
 	if err := kg.validateOutputPath(req.OutputPath); err != nil {
-		return fmt.Errorf("invalid output path: %w", err)
+		return fmt.Errorf("invalid output path: %v", err)
 	}
 
 	// Setup placeholders
@@ -46,13 +46,13 @@ func (kg *KitGenerator) GenerateFromKit(req *types.GenerationRequest) error {
 
 	// Add kit-specific placeholders
 	if err := kg.setupKitPlaceholders(kit, req); err != nil {
-		return fmt.Errorf("failed to setup kit placeholders: %w", err)
+		return fmt.Errorf("failed to setup kit placeholders: %v", err)
 	}
 
 	// Generate project structure
 	templatesPath := filepath.Join(kit.LocalPath, "templates")
 	if err := kg.generateFromTemplates(templatesPath, req.OutputPath); err != nil {
-		return fmt.Errorf("failed to generate from templates: %w", err)
+		return fmt.Errorf("failed to generate from templates: %v", err)
 	}
 
 	// Run post-generation script if exists
@@ -80,7 +80,7 @@ func (kg *KitGenerator) ValidateGenerationRequest(req *types.GenerationRequest) 
 	// Check if kit exists
 	_, err := kg.kitManager.GetKit(req.KitName)
 	if err != nil {
-		return fmt.Errorf("kit validation failed: %w", err)
+		return fmt.Errorf("kit validation failed: %v", err)
 	}
 
 	return nil
@@ -90,7 +90,7 @@ func (kg *KitGenerator) ValidateGenerationRequest(req *types.GenerationRequest) 
 func (kg *KitGenerator) GetKitPlaceholders(kitName string) ([]string, error) {
 	kit, err := kg.kitManager.GetKit(kitName)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get kit: %w", err)
+		return nil, fmt.Errorf("failed to get kit: %v", err)
 	}
 
 	// Get placeholders from kit metadata
@@ -133,10 +133,10 @@ func (kg *KitGenerator) validateOutputPath(outputPath string) error {
 		if os.IsNotExist(err) {
 			// Try to create parent directories
 			if err := os.MkdirAll(parentDir, 0755); err != nil {
-				return fmt.Errorf("failed to create parent directories: %w", err)
+				return fmt.Errorf("failed to create parent directories: %v", err)
 			}
 		} else {
-			return fmt.Errorf("failed to access parent directory: %w", err)
+			return fmt.Errorf("failed to access parent directory: %v", err)
 		}
 	} else if !info.IsDir() {
 		return fmt.Errorf("parent path is not a directory: %s", parentDir)
@@ -213,7 +213,7 @@ func (kg *KitGenerator) processTemplateFile(sourcePath, targetPath string) error
 	// Read source file
 	content, err := os.ReadFile(sourcePath)
 	if err != nil {
-		return fmt.Errorf("failed to read source file: %w", err)
+		return fmt.Errorf("failed to read source file: %v", err)
 	}
 
 	// Process content with placeholders if it's a template file
@@ -221,18 +221,18 @@ func (kg *KitGenerator) processTemplateFile(sourcePath, targetPath string) error
 	if kg.shouldProcessAsTemplate(sourcePath) {
 		processedContent, err = kg.replacer.ProcessContent(string(content))
 		if err != nil {
-			return fmt.Errorf("failed to process template content: %w", err)
+			return fmt.Errorf("failed to process template content: %v", err)
 		}
 	}
 
 	// Ensure target directory exists
 	if err := os.MkdirAll(filepath.Dir(targetPath), 0755); err != nil {
-		return fmt.Errorf("failed to create target directory: %w", err)
+		return fmt.Errorf("failed to create target directory: %v", err)
 	}
 
 	// Write processed content to target file
 	if err := os.WriteFile(targetPath, []byte(processedContent), 0644); err != nil {
-		return fmt.Errorf("failed to write target file: %w", err)
+		return fmt.Errorf("failed to write target file: %v", err)
 	}
 
 	gl.Log("debug", fmt.Sprintf("Generated file: %s", targetPath))
@@ -288,7 +288,7 @@ func (kg *KitGenerator) runPostGenerationScript(kitPath, outputPath string) erro
 
 	// Make script executable
 	if err := os.Chmod(scriptPath, 0755); err != nil {
-		return fmt.Errorf("failed to make script executable: %w", err)
+		return fmt.Errorf("failed to make script executable: %v", err)
 	}
 
 	// Run script in the output directory
@@ -304,7 +304,7 @@ func (kg *KitGenerator) runPostGenerationScript(kitPath, outputPath string) erro
 	)
 
 	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("post-generation script failed: %w", err)
+		return fmt.Errorf("post-generation script failed: %v", err)
 	}
 
 	gl.Log("info", "Post-generation script completed successfully")

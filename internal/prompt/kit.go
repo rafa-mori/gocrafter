@@ -46,7 +46,7 @@ func (kp *KitPrompt) PromptForPlaceholders(required []string, existing []types.P
 	for _, placeholder := range missingPlaceholders {
 		value, err := kp.promptForSinglePlaceholder(placeholder)
 		if err != nil {
-			return nil, fmt.Errorf("failed to prompt for placeholder '%s': %w", placeholder, err)
+			return nil, fmt.Errorf("failed to prompt for placeholder '%s': %v", placeholder, err)
 		}
 
 		if value != "" {

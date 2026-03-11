@@ -271,7 +271,7 @@ func ExtractPlaceholdersFromKit(kitPath string) ([]string, error) {
 	})
 
 	if err != nil {
-		return nil, fmt.Errorf("failed to walk templates directory: %w", err)
+		return nil, fmt.Errorf("failed to walk templates directory: %v", err)
 	}
 
 	return placeholders, nil

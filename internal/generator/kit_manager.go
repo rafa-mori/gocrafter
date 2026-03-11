@@ -29,7 +29,7 @@ func NewKitManager(config *types.KitConfig) (*KitManagerImpl, error) {
 		// Default configuration
 		homeDir, err := os.UserHomeDir()
 		if err != nil {
-			return nil, fmt.Errorf("failed to get user home directory: %w", err)
+			return nil, fmt.Errorf("failed to get user home directory: %v", err)
 		}
 
 		config = &types.KitConfig{
@@ -42,10 +42,10 @@ func NewKitManager(config *types.KitConfig) (*KitManagerImpl, error) {
 
 	// Ensure directories exist
 	if err := os.MkdirAll(config.KitsPath, 0755); err != nil {
-		return nil, fmt.Errorf("failed to create kits directory: %w", err)
+		return nil, fmt.Errorf("failed to create kits directory: %v", err)
 	}
 	if err := os.MkdirAll(config.CachePath, 0755); err != nil {
-		return nil, fmt.Errorf("failed to create cache directory: %w", err)
+		return nil, fmt.Errorf("failed to create cache directory: %v", err)
 	}
 
 	return &KitManagerImpl{
@@ -73,14 +73,14 @@ func (km *KitManagerImpl) AddKit(repoURL string) error {
 
 	// Clone or download the kit
 	if err := km.downloadKit(repoURL, kitPath); err != nil {
-		return fmt.Errorf("failed to download kit: %w", err)
+		return fmt.Errorf("failed to download kit: %v", err)
 	}
 
 	// Validate kit structure
 	if err := km.ValidateKit(kitPath); err != nil {
 		// Clean up on validation failure
 		os.RemoveAll(kitPath)
-		return fmt.Errorf("kit validation failed: %w", err)
+		return fmt.Errorf("kit validation failed: %v", err)
 	}
 
 	gl.Log("info", fmt.Sprintf("Kit '%s' added successfully", kitName))
@@ -96,7 +96,7 @@ func (km *KitManagerImpl) RemoveKit(name string) error {
 	}
 
 	if err := os.RemoveAll(kitPath); err != nil {
-		return fmt.Errorf("failed to remove kit '%s': %w", name, err)
+		return fmt.Errorf("failed to remove kit '%s': %v", name, err)
 	}
 
 	gl.Log("info", fmt.Sprintf("Kit '%s' removed successfully", name))
@@ -109,7 +109,7 @@ func (km *KitManagerImpl) ListKits() ([]types.Kit, error) {
 
 	entries, err := os.ReadDir(km.kitsPath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read kits directory: %w", err)
+		return nil, fmt.Errorf("failed to read kits directory: %v", err)
 	}
 
 	for _, entry := range entries {
@@ -141,7 +141,7 @@ func (km *KitManagerImpl) GetKit(name string) (*types.Kit, error) {
 
 	kit, err := km.loadKitMetadata(kitPath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to load kit metadata: %w", err)
+		return nil, fmt.Errorf("failed to load kit metadata: %v", err)
 	}
 
 	kit.LocalPath = kitPath
@@ -162,26 +162,26 @@ func (km *KitManagerImpl) UpdateKit(name string) error {
 	// Backup current kit
 	backupPath := filepath.Join(km.config.CachePath, fmt.Sprintf("%s_backup_%d", name, time.Now().Unix()))
 	if err := km.copyDir(kit.LocalPath, backupPath); err != nil {
-		return fmt.Errorf("failed to create backup: %w", err)
+		return fmt.Errorf("failed to create backup: %v", err)
 	}
 
 	// Remove current kit
 	if err := os.RemoveAll(kit.LocalPath); err != nil {
-		return fmt.Errorf("failed to remove current kit: %w", err)
+		return fmt.Errorf("failed to remove current kit: %v", err)
 	}
 
 	// Download updated kit
 	if err := km.downloadKit(kit.Repository, kit.LocalPath); err != nil {
 		// Restore backup on failure
 		km.copyDir(backupPath, kit.LocalPath)
-		return fmt.Errorf("failed to download updated kit: %w", err)
+		return fmt.Errorf("failed to download updated kit: %v", err)
 	}
 
 	// Validate updated kit
 	if err := km.ValidateKit(kit.LocalPath); err != nil {
 		// Restore backup on validation failure
 		km.copyDir(backupPath, kit.LocalPath)
-		return fmt.Errorf("updated kit validation failed: %w", err)
+		return fmt.Errorf("updated kit validation failed: %v", err)
 	}
 
 	// Clean up backup
@@ -202,7 +202,7 @@ func (km *KitManagerImpl) ValidateKit(kitPath string) error {
 	// Load and validate metadata
 	_, err := km.loadKitMetadata(kitPath)
 	if err != nil {
-		return fmt.Errorf("invalid metadata: %w", err)
+		return fmt.Errorf("invalid metadata: %v", err)
 	}
 
 	// Check if templates directory exists
@@ -276,7 +276,7 @@ func (km *KitManagerImpl) copyLocalKit(sourcePath, targetPath string) error {
 func (km *KitManagerImpl) gitClone(repoURL, targetPath string) error {
 	cmd := exec.Command("git", "clone", repoURL, targetPath)
 	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("git clone failed: %w", err)
+		return fmt.Errorf("git clone failed: %v", err)
 	}
 
 	// Remove .git directory to save space
@@ -294,7 +294,7 @@ func (km *KitManagerImpl) httpDownload(repoURL, targetPath string) error {
 
 	resp, err := http.Get(repoURL)
 	if err != nil {
-		return fmt.Errorf("failed to download archive: %w", err)
+		return fmt.Errorf("failed to download archive: %v", err)
 	}
 	defer resp.Body.Close()
 
@@ -356,12 +356,12 @@ func (km *KitManagerImpl) loadKitMetadata(kitPath string) (*types.Kit, error) {
 	metadataPath := filepath.Join(kitPath, "metadata.yaml")
 	data, err := os.ReadFile(metadataPath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read metadata file: %w", err)
+		return nil, fmt.Errorf("failed to read metadata file: %v", err)
 	}
 
 	var kit types.Kit
 	if err := yaml.Unmarshal(data, &kit); err != nil {
-		return nil, fmt.Errorf("failed to parse metadata YAML: %w", err)
+		return nil, fmt.Errorf("failed to parse metadata YAML: %v", err)
 	}
 
 	// Validate required fields
