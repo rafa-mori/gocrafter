@@ -41,6 +41,7 @@ GoCrafter processes files in two ways:
 ### Supported File Types
 
 Template processing is applied to:
+
 - `.go` files
 - `.mod`, `.sum` files
 - `.yaml`, `.yml` files
@@ -241,6 +242,7 @@ Set these environment variables:
 - `DATABASE_URL`: Database connection string
 {{- end}}
 EOF
+
 ```
 
 ## Template Metadata
@@ -551,4 +553,4 @@ require (
 
 ---
 
-For more information about template development, see the [GoCrafter documentation](https://github.com/rafa-mori/gocrafter/docs).
+For more information about template development, see the [GoCrafter documentation](https://github.com/kubex-ecosystem/gocrafter/docs).

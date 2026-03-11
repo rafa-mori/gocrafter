@@ -5,10 +5,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/rafa-mori/gocrafter/internal/generator"
-	"github.com/rafa-mori/gocrafter/internal/prompt"
-	"github.com/rafa-mori/gocrafter/internal/types"
-	gl "github.com/rafa-mori/gocrafter/logger"
+	"github.com/kubex-ecosystem/gocrafter/internal/generator"
+	"github.com/kubex-ecosystem/gocrafter/internal/prompt"
+	"github.com/kubex-ecosystem/gocrafter/internal/types"
+	gl "github.com/kubex-ecosystem/logz"
 	"github.com/spf13/cobra"
 )
 
@@ -83,9 +83,9 @@ func runKitGeneration(args []string, kitName, outputDir, author, license string)
 	if len(args) == 0 {
 		return fmt.Errorf("project name is required when using kit generation")
 	}
-	
+
 	projectName := args[0]
-	
+
 	// Initialize kit manager
 	kitManager, err := generator.NewKitManager(nil)
 	if err != nil {
@@ -110,7 +110,7 @@ func runKitGeneration(args []string, kitName, outputDir, author, license string)
 
 	// Create placeholder values
 	var placeholderValues []types.PlaceholderValue
-	
+
 	// Add basic placeholders
 	if author != "" {
 		placeholderValues = append(placeholderValues, types.PlaceholderValue{
@@ -118,7 +118,7 @@ func runKitGeneration(args []string, kitName, outputDir, author, license string)
 			Value: author,
 		})
 	}
-	
+
 	if license != "" {
 		placeholderValues = append(placeholderValues, types.PlaceholderValue{
 			Name:  "license",

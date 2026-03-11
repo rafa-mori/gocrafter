@@ -20,8 +20,8 @@ import (
 	{{- end}}
 
 	"github.com/gin-gonic/gin"
-	gl "github.com/rafa-mori/gocrafter/logger"
-	
+	gl "github.com/kubex-ecosystem/logz"
+
 	{{- if hasFeature "API Documentation"}}
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"

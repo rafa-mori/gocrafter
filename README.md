@@ -4,10 +4,10 @@
 
 ## A powerful Go project scaffolding and templating tool with pluggable kits that helps you create production-ready Go projects with best practices, modern tooling, and customizable templates
 
-[![Build](https://github.com/rafa-mori/gocrafter/actions/workflows/release.yml/badge.svg)](https://github.com/rafa-mori/gocrafter/actions/workflows/release.yml)
+[![Build](https://github.com/kubex-ecosystem/gocrafter/actions/workflows/release.yml/badge.svg)](https://github.com/kubex-ecosystem/gocrafter/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/go-%3E=1.21-blue)](go.mod)
-[![Releases](https://img.shields.io/github/v/release/rafa-mori/gocrafter?include_prereleases)](https://github.com/rafa-mori/gocrafter/releases)
+[![Releases](https://img.shields.io/github/v/release/kubex-ecosystem/gocrafter?include_prereleases)](https://github.com/kubex-ecosystem/gocrafter/releases)
 
 ---
 
@@ -28,10 +28,10 @@
 
 ```bash
 # Using Go install
-go install github.com/rafa-mori/gocrafter@latest
+go install github.com/kubex-ecosystem/gocrafter@latest
 
 # Or download from releases
-curl -sSL https://github.com/rafa-mori/gocrafter/releases/latest/download/gocrafter-linux-amd64.tar.gz | tar xz
+curl -sSL https://github.com/kubex-ecosystem/gocrafter/releases/latest/download/gocrafter-linux-amd64.tar.gz | tar xz
 ```
 
 ### Create Your First Project
@@ -234,9 +234,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/rafa-mori">@rafa-mori</a>
+  Made with ❤️ by <a href="https://github.com/kubex-ecosystem">@kubex-ecosystem</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/rafa-mori/gocrafter">⭐ Give us a star if you find GoCrafter useful!</a>
+  <a href="https://github.com/kubex-ecosystem/gocrafter">⭐ Give us a star if you find GoCrafter useful!</a>
 </p>

@@ -19,7 +19,7 @@ We take the security of GoCrafter seriously. If you have discovered a security v
 
 Please use one of these private channels:
 
-- **GitHub Security Advisories**: [Report a vulnerability](https://github.com/rafa-mori/gocrafter/security/advisories/new)
+- **GitHub Security Advisories**: [Report a vulnerability](https://github.com/kubex-ecosystem/gocrafter/security/advisories/new)
 - **Email**: <security@rafamori.dev>
 
 Include as much detail as possible:
@@ -60,5 +60,5 @@ GoCrafter templates include security best practices:
 
 ## Contact
 
-- **Security Issues**: <security@rafamori.dev> or [GitHub Security Advisories](https://github.com/rafa-mori/gocrafter/security/advisories)
-- **General Questions**: [GitHub Issues](https://github.com/rafa-mori/gocrafter/issues) or [Discussions](https://github.com/rafa-mori/gocrafter/discussions)
+- **Security Issues**: <security@rafamori.dev> or [GitHub Security Advisories](https://github.com/kubex-ecosystem/gocrafter/security/advisories)
+- **General Questions**: [GitHub Issues](https://github.com/kubex-ecosystem/gocrafter/issues) or [Discussions](https://github.com/kubex-ecosystem/gocrafter/discussions)

@@ -1,7 +1,7 @@
 package main
 
 import (
-	gl "github.com/rafa-mori/gocrafter/logger"
+	gl "github.com/kubex-ecosystem/logz"
 )
 
 // This file is the entry point for the GoCrafter CLI application.

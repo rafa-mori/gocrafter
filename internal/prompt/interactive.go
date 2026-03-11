@@ -6,8 +6,8 @@ import (
 	"strings"
 
 	"github.com/AlecAivazis/survey/v2"
-	"github.com/rafa-mori/gocrafter/internal/generator"
-	gl "github.com/rafa-mori/gocrafter/logger"
+	"github.com/kubex-ecosystem/gocrafter/internal/generator"
+	gl "github.com/kubex-ecosystem/logz"
 )
 
 // InteractivePrompt handles interactive configuration prompts

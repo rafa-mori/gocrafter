@@ -19,27 +19,27 @@ This comprehensive guide will help you get the most out of GoCrafter, from basic
 ### Using Go Install (Recommended)
 
 ```bash
-go install github.com/rafa-mori/gocrafter@latest
+go install github.com/kubex-ecosystem/gocrafter@latest
 ```
 
 ### Download Binary
 
 ```bash
 # Linux
-curl -sSL https://github.com/rafa-mori/gocrafter/releases/latest/download/gocrafter-linux-amd64.tar.gz | tar xz
+curl -sSL https://github.com/kubex-ecosystem/gocrafter/releases/latest/download/gocrafter-linux-amd64.tar.gz | tar xz
 
 # macOS
-curl -sSL https://github.com/rafa-mori/gocrafter/releases/latest/download/gocrafter-darwin-amd64.tar.gz | tar xz
+curl -sSL https://github.com/kubex-ecosystem/gocrafter/releases/latest/download/gocrafter-darwin-amd64.tar.gz | tar xz
 
 # Windows
-curl -sSL https://github.com/rafa-mori/gocrafter/releases/latest/download/gocrafter-windows-amd64.zip -o gocrafter.zip
+curl -sSL https://github.com/kubex-ecosystem/gocrafter/releases/latest/download/gocrafter-windows-amd64.zip -o gocrafter.zip
 unzip gocrafter.zip
 ```
 
 ### Build from Source
 
 ```bash
-git clone https://github.com/rafa-mori/gocrafter.git
+git clone https://github.com/kubex-ecosystem/gocrafter.git
 cd gocrafter
 go build -o gocrafter cmd/main.go cmd/wrpr.go cmd/usage.go
 ```
@@ -60,21 +60,25 @@ gocrafter new [name] [flags]        # Create new project (quick)
 ### Your First Project
 
 1. **Interactive Mode (Recommended for beginners):**
+
    ```bash
    gocrafter new
    ```
 
 2. **Quick Mode:**
+
    ```bash
    gocrafter new my-api --template api-rest
    ```
 
 3. **Navigate to your project:**
+
    ```bash
    cd my-api
    ```
 
 4. **Start developing:**
+
    ```bash
    make run    # Start the application
    make test   # Run tests
@@ -123,7 +127,7 @@ Let's craft your perfect Go project together...
 
 ? What's your project name? blog-api
 ? What's your Go module name? github.com/myuser/blog-api
-? What type of project do you want to create? 
+? What type of project do you want to create?
   ❯ api-rest - REST API with HTTP server (Gin/Fiber)
     cli-tool - Command-line application with Cobra
     microservice - Microservice with gRPC and HTTP
@@ -131,19 +135,19 @@ Let's craft your perfect Go project together...
     worker - Background worker/job processor
     library - Go library/package
 
-? Which database do you want to use? 
+? Which database do you want to use?
   ❯ postgres
     mysql
     mongodb
     sqlite
     none
 
-? Do you want to add a cache layer? 
+? Do you want to add a cache layer?
   ❯ redis
     memcached
     none
 
-? Which additional features do you want to include? 
+? Which additional features do you want to include?
   ◉ Authentication (JWT)
   ◉ API Documentation (Swagger)
   ◯ Health Checks
@@ -155,7 +159,7 @@ Let's craft your perfect Go project together...
 
 ? Include Docker configuration? Yes
 ? Include Kubernetes manifests? No
-? Which CI/CD system do you want to use? 
+? Which CI/CD system do you want to use?
   ❯ github
     gitlab
     jenkins
@@ -226,6 +230,7 @@ GoCrafter provides several built-in templates for different project types:
 **Description:** Full-featured REST API server with modern Go practices.
 
 **Features:**
+
 - Gin web framework
 - Structured logging
 - Environment configuration
@@ -236,11 +241,13 @@ GoCrafter provides several built-in templates for different project types:
 - Docker support
 
 **Use Cases:**
+
 - Web APIs
 - Backend services
 - RESTful microservices
 
 **Generated Structure:**
+
 ```
 my-api/
 ├── cmd/main.go
@@ -262,6 +269,7 @@ my-api/
 **Description:** Command-line application with Cobra framework.
 
 **Features:**
+
 - Cobra CLI framework
 - Subcommands support
 - Configuration management
@@ -269,6 +277,7 @@ my-api/
 - Cross-platform builds
 
 **Use Cases:**
+
 - Command-line utilities
 - Development tools
 - System administration tools
@@ -278,6 +287,7 @@ my-api/
 **Description:** Microservice with gRPC and HTTP endpoints.
 
 **Features:**
+
 - gRPC server
 - HTTP gateway
 - Service discovery
@@ -286,6 +296,7 @@ my-api/
 - Distributed tracing
 
 **Use Cases:**
+
 - Distributed systems
 - Service-oriented architecture
 - Cloud-native applications
@@ -295,6 +306,7 @@ my-api/
 **Description:** Pure gRPC service with protocol buffers.
 
 **Features:**
+
 - Protocol buffers
 - gRPC server
 - Client generation
@@ -302,6 +314,7 @@ my-api/
 - Service mesh ready
 
 **Use Cases:**
+
 - High-performance services
 - Inter-service communication
 - Real-time applications
@@ -311,6 +324,7 @@ my-api/
 **Description:** Background job processor.
 
 **Features:**
+
 - Queue integration
 - Job processing
 - Retry mechanisms
@@ -318,6 +332,7 @@ my-api/
 - Graceful shutdown
 
 **Use Cases:**
+
 - Background processing
 - Asynchronous tasks
 - Data processing pipelines
@@ -327,6 +342,7 @@ my-api/
 **Description:** Go library/package template.
 
 **Features:**
+
 - Package structure
 - Documentation templates
 - Testing framework
@@ -334,6 +350,7 @@ my-api/
 - Version management
 
 **Use Cases:**
+
 - Reusable packages
 - Open source libraries
 - Internal utilities
@@ -372,6 +389,7 @@ JWT_EXPIRATION=3600
 You can use configuration files for project generation:
 
 **project-config.json:**
+
 ```json
 {
   "name": "my-awesome-api",
@@ -391,6 +409,7 @@ You can use configuration files for project generation:
 ```
 
 **Usage:**
+
 ```bash
 gocrafter new --config project-config.json
 ```
@@ -486,6 +505,7 @@ done
 **Error:** `template 'api-rest' not found`
 
 **Solution:**
+
 - Check available templates: `gocrafter list`
 - Ensure correct template name
 - Verify GoCrafter installation
@@ -495,6 +515,7 @@ done
 **Error:** `permission denied`
 
 **Solution:**
+
 - Check directory permissions
 - Ensure you have write access to output directory
 - Run with appropriate permissions
@@ -504,6 +525,7 @@ done
 **Error:** Module import problems in generated project
 
 **Solution:**
+
 - Verify module name is correct
 - Run `go mod tidy` in project directory
 - Check Go version compatibility
@@ -513,6 +535,7 @@ done
 **Error:** `gocrafter: command not found`
 
 **Solution:**
+
 - Ensure `$GOPATH/bin` is in your `$PATH`
 - Verify installation: `which gocrafter`
 - Try absolute path to binary
@@ -587,4 +610,4 @@ echo "  make run"
 
 ---
 
-For more information, visit the [GoCrafter GitHub repository](https://github.com/rafa-mori/gocrafter).
+For more information, visit the [GoCrafter GitHub repository](https://github.com/kubex-ecosystem/gocrafter).

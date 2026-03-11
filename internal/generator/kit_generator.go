@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/rafa-mori/gocrafter/internal/types"
-	gl "github.com/rafa-mori/gocrafter/logger"
+	"github.com/kubex-ecosystem/gocrafter/internal/types"
+	gl "github.com/kubex-ecosystem/logz"
 )
 
 // KitGenerator generates projects from kits
@@ -43,7 +43,7 @@ func (kg *KitGenerator) GenerateFromKit(req *types.GenerationRequest) error {
 
 	// Setup placeholders
 	kg.replacer.SetPlaceholdersFromRequest(req)
-	
+
 	// Add kit-specific placeholders
 	if err := kg.setupKitPlaceholders(kit, req); err != nil {
 		return fmt.Errorf("failed to setup kit placeholders: %w", err)
@@ -107,7 +107,7 @@ func (kg *KitGenerator) GetKitPlaceholders(kitName string) ([]string, error) {
 		for _, p := range placeholders {
 			seen[p] = true
 		}
-		
+
 		for _, p := range templatePlaceholders {
 			if !seen[p] {
 				placeholders = append(placeholders, p)
@@ -150,7 +150,7 @@ func (kg *KitGenerator) setupKitPlaceholders(kit *types.Kit, req *types.Generati
 	kg.replacer.SetPlaceholder("kit_name", kit.Name)
 	kg.replacer.SetPlaceholder("kit_version", kit.Version)
 	kg.replacer.SetPlaceholder("kit_author", kit.Author)
-	
+
 	// Set default values for common placeholders if not provided
 	kg.setDefaultPlaceholders(req)
 
@@ -278,7 +278,7 @@ func (kg *KitGenerator) shouldProcessAsTemplate(filePath string) bool {
 
 func (kg *KitGenerator) runPostGenerationScript(kitPath, outputPath string) error {
 	scriptPath := filepath.Join(kitPath, "scaffold.sh")
-	
+
 	// Check if script exists
 	if _, err := os.Stat(scriptPath); os.IsNotExist(err) {
 		return nil // No script to run

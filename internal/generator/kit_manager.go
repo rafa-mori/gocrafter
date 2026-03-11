@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rafa-mori/gocrafter/internal/types"
-	gl "github.com/rafa-mori/gocrafter/logger"
+	"github.com/kubex-ecosystem/gocrafter/internal/types"
+	gl "github.com/kubex-ecosystem/logz"
 	"gopkg.in/yaml.v3"
 )
 
@@ -31,7 +31,7 @@ func NewKitManager(config *types.KitConfig) (*KitManagerImpl, error) {
 		if err != nil {
 			return nil, fmt.Errorf("failed to get user home directory: %w", err)
 		}
-		
+
 		config = &types.KitConfig{
 			KitsPath:    filepath.Join(homeDir, ".gocrafter", "kits"),
 			CachePath:   filepath.Join(homeDir, ".gocrafter", "cache"),
@@ -90,7 +90,7 @@ func (km *KitManagerImpl) AddKit(repoURL string) error {
 // RemoveKit removes a kit by name
 func (km *KitManagerImpl) RemoveKit(name string) error {
 	kitPath := filepath.Join(km.kitsPath, name)
-	
+
 	if _, err := os.Stat(kitPath); os.IsNotExist(err) {
 		return fmt.Errorf("kit '%s' not found", name)
 	}
@@ -134,7 +134,7 @@ func (km *KitManagerImpl) ListKits() ([]types.Kit, error) {
 // GetKit returns a specific kit by name
 func (km *KitManagerImpl) GetKit(name string) (*types.Kit, error) {
 	kitPath := filepath.Join(km.kitsPath, name)
-	
+
 	if _, err := os.Stat(kitPath); os.IsNotExist(err) {
 		return nil, fmt.Errorf("kit '%s' not found", name)
 	}
@@ -226,13 +226,13 @@ func (km *KitManagerImpl) extractKitNameFromURL(repoURL string) string {
 			return strings.TrimSuffix(name, ".git")
 		}
 	}
-	
+
 	// Fallback: use last part of URL path
 	parts := strings.Split(strings.TrimSuffix(repoURL, "/"), "/")
 	if len(parts) > 0 {
 		return strings.TrimSuffix(parts[len(parts)-1], ".git")
 	}
-	
+
 	return ""
 }
 
@@ -241,7 +241,7 @@ func (km *KitManagerImpl) downloadKit(repoURL, targetPath string) error {
 	if km.isLocalPath(repoURL) {
 		return km.copyLocalKit(repoURL, targetPath)
 	}
-	
+
 	// Try git clone first
 	if err := km.gitClone(repoURL, targetPath); err == nil {
 		return nil
@@ -278,11 +278,11 @@ func (km *KitManagerImpl) gitClone(repoURL, targetPath string) error {
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("git clone failed: %w", err)
 	}
-	
+
 	// Remove .git directory to save space
 	gitDir := filepath.Join(targetPath, ".git")
 	os.RemoveAll(gitDir)
-	
+
 	return nil
 }
 
@@ -325,7 +325,7 @@ func (km *KitManagerImpl) extractTarGz(src io.Reader, targetPath string) error {
 		}
 
 		path := filepath.Join(targetPath, header.Name)
-		
+
 		switch header.Typeflag {
 		case tar.TypeDir:
 			if err := os.MkdirAll(path, 0755); err != nil {
@@ -335,12 +335,12 @@ func (km *KitManagerImpl) extractTarGz(src io.Reader, targetPath string) error {
 			if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 				return err
 			}
-			
+
 			file, err := os.Create(path)
 			if err != nil {
 				return err
 			}
-			
+
 			if _, err := io.Copy(file, tr); err != nil {
 				file.Close()
 				return err

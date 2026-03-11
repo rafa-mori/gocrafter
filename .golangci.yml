@@ -21,7 +21,7 @@ linters:
     min-complexity: 15
 
   goimports:
-    local-prefixes: github.com/rafa-mori/gocrafter
+    local-prefixes: github.com/kubex-ecosystem/gocrafter
 
   dupl:
     threshold: 100

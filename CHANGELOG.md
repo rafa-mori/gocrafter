@@ -113,7 +113,7 @@ gocrafter/
 
 ### Installation Methods
 
-- **Go Install**: `go install github.com/rafa-mori/gocrafter@latest`
+- **Go Install**: `go install github.com/kubex-ecosystem/gocrafter@latest`
 - **Binary Releases**: GitHub releases with pre-built binaries
 - **Docker**: Container image support (planned)
 
@@ -147,7 +147,7 @@ None - this is the first release.
 
 Special thanks to all contributors who made this release possible:
 
-- [@rafa-mori](https://github.com/rafa-mori) - Lead developer and architect
+- [@kubex-ecosystem](https://github.com/kubex-ecosystem) - Lead developer and architect
 
 ### Acknowledgments
 
@@ -228,4 +228,4 @@ Versions reach EOL 12 months after the next major release.
 
 ---
 
-*For the complete roadmap and feature requests, see our [GitHub Issues](https://github.com/rafa-mori/gocrafter/issues) and [Discussions](https://github.com/rafa-mori/gocrafter/discussions).*
+*For the complete roadmap and feature requests, see our [GitHub Issues](https://github.com/kubex-ecosystem/gocrafter/issues) and [Discussions](https://github.com/kubex-ecosystem/gocrafter/discussions).*

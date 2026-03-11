@@ -1,7 +1,7 @@
 package cli
 
 import (
-	gl "github.com/rafa-mori/gocrafter/logger"
+	gl "github.com/kubex-ecosystem/logz"
 	"github.com/spf13/cobra"
 )
 
@@ -22,7 +22,7 @@ func startCommand() *cobra.Command {
 		}, false),
 		Run: func(cmd *cobra.Command, args []string) {
 			if debug {
-				gl.SetDebug(true)
+				gl.SetDebugMode(true)
 				gl.Log("debug", "Debug mode enabled")
 			}
 			gl.Log("success", "GoCrafter service started successfully")

@@ -1,9 +1,9 @@
 package main
 
 import (
-	"github.com/rafa-mori/gocrafter/cmd/cli"
-	gl "github.com/rafa-mori/gocrafter/logger"
-	vs "github.com/rafa-mori/gocrafter/version"
+	"github.com/kubex-ecosystem/gocrafter/cmd/cli"
+	vs "github.com/kubex-ecosystem/gocrafter/version"
+	gl "github.com/kubex-ecosystem/logz"
 	"github.com/spf13/cobra"
 
 	"os"

@@ -54,7 +54,7 @@ Quick Go installation (optional):
 
 ```bash
 # Using go-installer (easy way)
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/rafa-mori/gosetup/main/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/kubex-ecosystem/gosetup/main/install.sh)"
 ```
 
 ### Setting Up Your Development Environment
@@ -63,11 +63,11 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/rafa-mori/gosetup/main/i
 
    ```bash
    # Fork the repository on GitHub first
-   git clone https://github.com/rafa-mori/gocrafter.git
+   git clone https://github.com/kubex-ecosystem/gocrafter.git
    cd gocrafter
-   
+
    # Add upstream remote
-   git remote add upstream https://github.com/rafa-mori/gocrafter.git
+   git remote add upstream https://github.com/kubex-ecosystem/gocrafter.git
    ```
 
 2. **Install Dependencies**
@@ -75,7 +75,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/rafa-mori/gosetup/main/i
    ```bash
    # Download Go modules
    go mod download
-   
+
    # Install development tools
    go install golang.org/x/tools/cmd/goimports@latest
    go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
@@ -86,10 +86,10 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/rafa-mori/gosetup/main/i
    ```bash
    # Build the project
    go build -o gocrafter .
-   
+
    # Run tests
    go test ./...
-   
+
    # Test the CLI
    ./gocrafter list
    ```
@@ -126,10 +126,10 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/rafa-mori/gosetup/main/i
    ```bash
    # Run all tests
    go test ./...
-   
+
    # Run linting
    golangci-lint run
-   
+
    # Format code
    goimports -w .
    ```
@@ -338,13 +338,13 @@ If you have questions about contributing:
 
 Thank you for contributing to GoCrafter! 🚀
 
-2. **Document Your Changes**  
+2. **Document Your Changes**
    Update the `README.md` or documentation, if necessary, to include your changes.
 
-3. **Add Tests When Possible**  
+3. **Add Tests When Possible**
    Ensure any new functionality is accompanied by tests.
 
-4. **Be Clear in Issue Reports**  
+4. **Be Clear in Issue Reports**
    When opening an issue, be detailed and provide as much context as possible.
 
 ---

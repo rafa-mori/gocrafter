@@ -10,8 +10,8 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/rafa-mori/gocrafter/internal/types"
-	gl "github.com/rafa-mori/gocrafter/logger"
+	"github.com/kubex-ecosystem/gocrafter/internal/types"
+	gl "github.com/kubex-ecosystem/logz"
 )
 
 // PlaceholderReplacer handles placeholder replacement in templates
@@ -49,12 +49,12 @@ func (pr *PlaceholderReplacer) SetPlaceholdersFromRequest(req *types.GenerationR
 	// Set basic placeholders
 	pr.SetPlaceholder("project_name", req.ProjectName)
 	pr.SetPlaceholder("current_year", fmt.Sprintf("%d", time.Now().Year()))
-	
+
 	// Set placeholders from request
 	for _, placeholder := range req.Placeholders {
 		pr.SetPlaceholder(placeholder.Name, placeholder.Value)
 	}
-	
+
 	// Set derived placeholders
 	pr.setDerivedPlaceholders(req.ProjectName)
 }
@@ -63,7 +63,7 @@ func (pr *PlaceholderReplacer) SetPlaceholdersFromRequest(req *types.GenerationR
 func (pr *PlaceholderReplacer) ProcessContent(content string) (string, error) {
 	// First pass: simple string replacement for basic placeholders
 	processed := pr.simpleReplace(content)
-	
+
 	// Second pass: template processing for complex expressions
 	return pr.templateProcess(processed)
 }
@@ -77,27 +77,27 @@ func (pr *PlaceholderReplacer) ProcessPath(path string) string {
 func (pr *PlaceholderReplacer) GetMissingPlaceholders(content string) []string {
 	var missing []string
 	seen := make(map[string]bool)
-	
+
 	// Find all placeholder patterns
 	re := regexp.MustCompile(`\{\{([^}]+)\}\}`)
 	matches := re.FindAllStringSubmatch(content, -1)
-	
+
 	for _, match := range matches {
 		if len(match) > 1 {
 			placeholder := strings.TrimSpace(match[1])
-			
+
 			// Skip template functions and complex expressions
 			if strings.Contains(placeholder, " ") || strings.Contains(placeholder, ".") {
 				continue
 			}
-			
+
 			if _, exists := pr.placeholders[placeholder]; !exists && !seen[placeholder] {
 				missing = append(missing, placeholder)
 				seen[placeholder] = true
 			}
 		}
 	}
-	
+
 	return missing
 }
 
@@ -106,21 +106,21 @@ func (pr *PlaceholderReplacer) GetMissingPlaceholders(content string) []string {
 func (pr *PlaceholderReplacer) setupDefaultFunctions() {
 	pr.funcMap = template.FuncMap{
 		// String manipulation
-		"upper":    strings.ToUpper,
-		"lower":    strings.ToLower,
-		"title":    strings.Title,
-		"trim":     strings.TrimSpace,
-		"replace":  strings.ReplaceAll,
-		"contains": strings.Contains,
+		"upper":     strings.ToUpper,
+		"lower":     strings.ToLower,
+		"title":     strings.Title,
+		"trim":      strings.TrimSpace,
+		"replace":   strings.ReplaceAll,
+		"contains":  strings.Contains,
 		"hasPrefix": strings.HasPrefix,
 		"hasSuffix": strings.HasSuffix,
-		
+
 		// Path manipulation
-		"base":     filepath.Base,
-		"dir":      filepath.Dir,
-		"ext":      filepath.Ext,
-		"join":     filepath.Join,
-		
+		"base": filepath.Base,
+		"dir":  filepath.Dir,
+		"ext":  filepath.Ext,
+		"join": filepath.Join,
+
 		// Conversion
 		"kebab": func(s string) string {
 			return strings.ToLower(strings.ReplaceAll(s, " ", "-"))
@@ -147,7 +147,7 @@ func (pr *PlaceholderReplacer) setupDefaultFunctions() {
 			}
 			return result.String()
 		},
-		
+
 		// Utilities
 		"now": func() string {
 			return time.Now().Format("2006-01-02 15:04:05")
@@ -169,13 +169,13 @@ func (pr *PlaceholderReplacer) setDerivedPlaceholders(projectName string) {
 	if projectName == "" {
 		return
 	}
-	
+
 	// Set derived values
 	pr.SetPlaceholder("package_name", strings.ToLower(strings.ReplaceAll(projectName, "-", "")))
 	pr.SetPlaceholder("module_name", strings.ToLower(strings.ReplaceAll(projectName, " ", "-")))
 	pr.SetPlaceholder("class_name", strings.Title(strings.ReplaceAll(projectName, "-", " ")))
 	pr.SetPlaceholder("const_name", strings.ToUpper(strings.ReplaceAll(projectName, "-", "_")))
-	
+
 	// Go-specific placeholders
 	if goVersion := os.Getenv("GO_VERSION"); goVersion != "" {
 		pr.SetPlaceholder("go_version", goVersion)
@@ -186,24 +186,24 @@ func (pr *PlaceholderReplacer) setDerivedPlaceholders(projectName string) {
 
 func (pr *PlaceholderReplacer) simpleReplace(content string) string {
 	result := content
-	
+
 	for name, value := range pr.placeholders {
 		// Replace {{placeholder_name}} patterns
 		pattern := fmt.Sprintf("{{%s}}", name)
 		result = strings.ReplaceAll(result, pattern, value)
-		
+
 		// Also support {{.placeholder_name}} patterns for template compatibility
 		dotPattern := fmt.Sprintf("{{.%s}}", name)
 		result = strings.ReplaceAll(result, dotPattern, value)
 	}
-	
+
 	return result
 }
 
 func (pr *PlaceholderReplacer) templateProcess(content string) (string, error) {
 	// Create template with custom functions
 	tmpl := template.New("content").Funcs(pr.funcMap)
-	
+
 	// Parse template
 	tmpl, err := tmpl.Parse(content)
 	if err != nil {
@@ -211,7 +211,7 @@ func (pr *PlaceholderReplacer) templateProcess(content string) (string, error) {
 		gl.Log("warn", fmt.Sprintf("Template parsing failed, using simple replacement: %v", err))
 		return content, nil
 	}
-	
+
 	// Execute template with placeholders as data
 	var buf bytes.Buffer
 	if err := tmpl.Execute(&buf, pr.placeholders); err != nil {
@@ -219,7 +219,7 @@ func (pr *PlaceholderReplacer) templateProcess(content string) (string, error) {
 		gl.Log("warn", fmt.Sprintf("Template execution failed, using simple replacement: %v", err))
 		return content, nil
 	}
-	
+
 	return buf.String(), nil
 }
 
@@ -227,52 +227,52 @@ func (pr *PlaceholderReplacer) templateProcess(content string) (string, error) {
 func ExtractPlaceholdersFromKit(kitPath string) ([]string, error) {
 	var placeholders []string
 	seen := make(map[string]bool)
-	
+
 	templatesPath := filepath.Join(kitPath, "templates")
-	
+
 	err := filepath.Walk(templatesPath, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
 		}
-		
+
 		if info.IsDir() {
 			return nil
 		}
-		
+
 		// Read file content
 		content, err := os.ReadFile(path)
 		if err != nil {
 			gl.Log("warn", fmt.Sprintf("Failed to read file %s: %v", path, err))
 			return nil // Continue walking
 		}
-		
+
 		// Extract placeholders from content
 		re := regexp.MustCompile(`\{\{([^}]+)\}\}`)
 		matches := re.FindAllStringSubmatch(string(content), -1)
-		
+
 		for _, match := range matches {
 			if len(match) > 1 {
 				placeholder := strings.TrimSpace(match[1])
-				
+
 				// Clean up placeholder name (remove dots, spaces, etc.)
 				placeholder = strings.TrimPrefix(placeholder, ".")
 				if idx := strings.Index(placeholder, " "); idx != -1 {
 					placeholder = placeholder[:idx]
 				}
-				
+
 				if placeholder != "" && !seen[placeholder] {
 					placeholders = append(placeholders, placeholder)
 					seen[placeholder] = true
 				}
 			}
 		}
-		
+
 		return nil
 	})
-	
+
 	if err != nil {
 		return nil, fmt.Errorf("failed to walk templates directory: %w", err)
 	}
-	
+
 	return placeholders, nil
 }

@@ -158,10 +158,10 @@ We welcome contributions to help achieve these goals:
 
 We value community input in shaping the future of GoCrafter:
 
-- **Feature Requests** - [Create an issue](https://github.com/rafa-mori/gocrafter/issues/new?template=feature-request.md)
-- **Template Requests** - [Request a template](https://github.com/rafa-mori/gocrafter/issues/new?template=template-request.md)
-- **General Feedback** - [Start a discussion](https://github.com/rafa-mori/gocrafter/discussions)
-- **Roadmap Input** - Comment on [roadmap discussions](https://github.com/rafa-mori/gocrafter/discussions/categories/roadmap)
+- **Feature Requests** - [Create an issue](https://github.com/kubex-ecosystem/gocrafter/issues/new?template=feature-request.md)
+- **Template Requests** - [Request a template](https://github.com/kubex-ecosystem/gocrafter/issues/new?template=template-request.md)
+- **General Feedback** - [Start a discussion](https://github.com/kubex-ecosystem/gocrafter/discussions)
+- **Roadmap Input** - Comment on [roadmap discussions](https://github.com/kubex-ecosystem/gocrafter/discussions/categories/roadmap)
 
 ---
 
@@ -169,5 +169,5 @@ We value community input in shaping the future of GoCrafter:
 
 ## Stay Updated
 
-- **GitHub Repository**: [GoCrafter on GitHub](https://github.com/rafa-mori/gocrafter)
-- **Release Notes**: [Changelog](https://github.com/rafa-mori/gocrafter/releases)
+- **GitHub Repository**: [GoCrafter on GitHub](https://github.com/kubex-ecosystem/gocrafter)
+- **Release Notes**: [Changelog](https://github.com/kubex-ecosystem/gocrafter/releases)

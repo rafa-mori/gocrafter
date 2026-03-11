@@ -5,8 +5,8 @@ import (
 	"strings"
 
 	"github.com/AlecAivazis/survey/v2"
-	"github.com/rafa-mori/gocrafter/internal/types"
-	gl "github.com/rafa-mori/gocrafter/logger"
+	"github.com/kubex-ecosystem/gocrafter/internal/types"
+	gl "github.com/kubex-ecosystem/logz"
 )
 
 // KitPrompt handles prompting for kit-specific placeholders
@@ -177,7 +177,7 @@ func (kp *KitPrompt) humanizePlaceholderName(placeholder string) string {
 	// Replace underscores and hyphens with spaces
 	humanized := strings.ReplaceAll(placeholder, "_", " ")
 	humanized = strings.ReplaceAll(humanized, "-", " ")
-	
+
 	// Capitalize first letter of each word
 	words := strings.Fields(humanized)
 	for i, word := range words {
@@ -185,7 +185,7 @@ func (kp *KitPrompt) humanizePlaceholderName(placeholder string) string {
 			words[i] = strings.ToUpper(word[:1]) + strings.ToLower(word[1:])
 		}
 	}
-	
+
 	return strings.Join(words, " ")
 }
 
@@ -228,7 +228,7 @@ func (kp *KitPrompt) ConfirmGeneration(kitName, projectName, outputPath string, 
 	gl.Log("info", fmt.Sprintf("   Kit: %s", kitName))
 	gl.Log("info", fmt.Sprintf("   Project: %s", projectName))
 	gl.Log("info", fmt.Sprintf("   Output: %s", outputPath))
-	
+
 	if len(placeholders) > 0 {
 		gl.Log("info", "   Placeholders:")
 		for _, p := range placeholders {
@@ -237,7 +237,7 @@ func (kp *KitPrompt) ConfirmGeneration(kitName, projectName, outputPath string, 
 			}
 		}
 	}
-	
+
 	gl.Log("info", "")
 
 	var confirm bool

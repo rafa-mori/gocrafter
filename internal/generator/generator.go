@@ -9,7 +9,7 @@ import (
 	"strings"
 	"text/template"
 
-	gl "github.com/rafa-mori/gocrafter/logger"
+	gl "github.com/kubex-ecosystem/logz"
 )
 
 // Generator handles project generation from templates

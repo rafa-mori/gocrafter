@@ -4,8 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	gl "github.com/rafa-mori/gocrafter/logger"
-	l "github.com/rafa-mori/logz"
+	gl "github.com/kubex-ecosystem/logz"
 
 	"github.com/spf13/cobra"
 
@@ -42,7 +41,7 @@ const currentVersionFallback = "v1.0.1"
 
 //go:embed CLI_VERSION
 var cliVersion string
-var projectOwner = "rafa-mori" // Default project owner, can be overridden by environment variable
+var projectOwner = "kubex-ecosystem" // Default project owner, can be overridden by environment variable
 var gitModelUrl = "https://github.com/" + projectOwner + "/" + moduleName + ".git"
 
 type Service interface {
@@ -60,7 +59,7 @@ type Tag struct {
 }
 
 func init() {
-	l.GetLogger(moduleAlias)
+	gl.GetLogger(moduleAlias)
 }
 
 func getLatestTag(repoURL string) (string, error) {

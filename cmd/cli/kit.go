@@ -5,9 +5,9 @@ import (
 	"strings"
 
 	"github.com/AlecAivazis/survey/v2"
-	"github.com/rafa-mori/gocrafter/internal/generator"
-	"github.com/rafa-mori/gocrafter/internal/types"
-	gl "github.com/rafa-mori/gocrafter/logger"
+	"github.com/kubex-ecosystem/gocrafter/internal/generator"
+	"github.com/kubex-ecosystem/gocrafter/internal/types"
+	gl "github.com/kubex-ecosystem/logz"
 	"github.com/spf13/cobra"
 )
 
@@ -337,12 +337,12 @@ func extractKitNameFromURL(repoURL string) string {
 			return strings.TrimSuffix(name, ".git")
 		}
 	}
-	
+
 	parts := strings.Split(strings.TrimSuffix(repoURL, "/"), "/")
 	if len(parts) > 0 {
 		return strings.TrimSuffix(parts[len(parts)-1], ".git")
 	}
-	
+
 	return ""
 }
 
@@ -359,7 +359,7 @@ func printKitSummary(kit types.Kit) {
 
 func printKitDetailed(kit types.Kit) {
 	gl.Log("info", fmt.Sprintf("📦 %s", kit.Name))
-	
+
 	if kit.Description != "" {
 		gl.Log("info", fmt.Sprintf("   Description: %s", kit.Description))
 	}
@@ -378,17 +378,17 @@ func printKitDetailed(kit types.Kit) {
 	if kit.LocalPath != "" {
 		gl.Log("info", fmt.Sprintf("   Path: %s", kit.LocalPath))
 	}
-	
+
 	if len(kit.Dependencies) > 0 {
 		gl.Log("info", "   Dependencies:")
 		for _, dep := range kit.Dependencies {
 			gl.Log("info", fmt.Sprintf("     • %s", dep))
 		}
 	}
-	
+
 	if len(kit.Tags) > 0 {
 		gl.Log("info", fmt.Sprintf("   Tags: %s", strings.Join(kit.Tags, ", ")))
 	}
-	
+
 	gl.Log("info", "")
 }

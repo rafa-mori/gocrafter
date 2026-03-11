@@ -1,0 +1,679 @@
+# LookAtni Code Snapshot
+# -----------------------
+# Data de geração: 2025-11-05T16:24:55.377Z
+# Fonte: /projects/kubex/gocrafter/templates/api-rest
+# Hostname: dev
+# Sistema: linux x64 (Debian GNU/Linux 12 (bookworm))
+# Kernel: 6.1.0-40-amd64
+# Usuário: user
+# UID: 1002
+# Shell: /usr/bin/zsh
+# Total de arquivos: 6
+# Tamanho bruto: 0.0 MB
+# Gerado por: lookatni@v1.2.0 (via CLI Script)
+# Comando usado: tsx generateMarkers.ts generate ./ ../gocrafter-template.lkt.txt
+# Hash do snapshot: 2b81caf2c5f1ef341214...
+
+/// Makefile ///
+# {{.ProjectName}} Makefile
+
+# Go parameters
+GOCMD=go
+GOBUILD=$(GOCMD) build
+GOCLEAN=$(GOCMD) clean
+GOTEST=$(GOCMD) test
+GOGET=$(GOCMD) get
+GOMOD=$(GOCMD) mod
+GOFMT=gofmt
+
+# Build parameters
+BINARY_NAME={{.PackageName}}
+BINARY_PATH=./bin/$(BINARY_NAME)
+MAIN_PATH=./cmd/main.go
+
+# Docker parameters
+DOCKER_IMAGE={{.PackageName}}
+DOCKER_TAG=latest
+
+.PHONY: all build clean test coverage deps fmt lint run docker-build docker-run help
+
+# Default target
+all: deps fmt lint test build
+
+# Build the binary
+build:
+	@echo "Building $(BINARY_NAME)..."
+	$(GOBUILD) -o $(BINARY_PATH) $(MAIN_PATH)
+
+# Clean build artifacts
+clean:
+	@echo "Cleaning..."
+	$(GOCLEAN)
+	rm -f $(BINARY_PATH)
+
+# Run tests
+test:
+	@echo "Running tests..."
+	$(GOTEST) -v ./...
+
+# Run tests with coverage
+coverage:
+	@echo "Running tests with coverage..."
+	$(GOTEST) -v -coverprofile=coverage.out ./...
+	$(GOCMD) tool cover -html=coverage.out -o coverage.html
+
+# Download dependencies
+deps:
+	@echo "Downloading dependencies..."
+	$(GOMOD) download
+	$(GOMOD) tidy
+
+# Format code
+fmt:
+	@echo "Formatting code..."
+	$(GOFMT) -s -w .
+
+# Lint code
+lint:
+	@echo "Linting code..."
+	@if command -v golangci-lint >/dev/null 2>&1; then \
+		golangci-lint run; \
+	else \
+		echo "golangci-lint not installed. Install it with: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest"; \
+	fi
+
+# Run the application
+run:
+	@echo "Running $(BINARY_NAME)..."
+	$(GOCMD) run $(MAIN_PATH)
+
+# Run with live reload
+dev:
+	@echo "Running with live reload..."
+	@if command -v air >/dev/null 2>&1; then \
+		air; \
+	else \
+		echo "Air not installed. Install it with: go install github.com/cosmtrek/air@latest"; \
+		$(GOCMD) run $(MAIN_PATH); \
+	fi
+
+{{- if .HasDocker}}
+# Build Docker image
+docker-build:
+	@echo "Building Docker image..."
+	docker build -t $(DOCKER_IMAGE):$(DOCKER_TAG) .
+
+# Run Docker container
+docker-run: docker-build
+	@echo "Running Docker container..."
+	docker run --rm -p 8080:8080 --env-file .env $(DOCKER_IMAGE):$(DOCKER_TAG)
+
+# Run with docker-compose
+docker-compose-up:
+	@echo "Starting services with docker-compose..."
+	docker-compose up --build
+
+# Stop docker-compose services
+docker-compose-down:
+	@echo "Stopping services..."
+	docker-compose down
+{{- end}}
+
+# Install development tools
+install-tools:
+	@echo "Installing development tools..."
+	$(GOCMD) install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+	$(GOCMD) install github.com/cosmtrek/air@latest
+	{{- if hasFeature "API Documentation"}}
+	$(GOCMD) install github.com/swaggo/swag/cmd/swag@latest
+	{{- end}}
+
+{{- if hasFeature "API Documentation"}}
+# Generate Swagger documentation
+swagger:
+	@echo "Generating Swagger documentation..."
+	swag init -g cmd/main.go -o docs/
+{{- end}}
+
+# Database migrations (if using a database)
+{{- if .DatabaseType}}
+migrate-up:
+	@echo "Running database migrations..."
+	# Add your migration command here
+
+migrate-down:
+	@echo "Rolling back database migrations..."
+	# Add your rollback command here
+{{- end}}
+
+# Show help
+help:
+	@echo "Available targets:"
+	@echo "  build          - Build the binary"
+	@echo "  clean          - Clean build artifacts"
+	@echo "  test           - Run tests"
+	@echo "  coverage       - Run tests with coverage"
+	@echo "  deps           - Download dependencies"
+	@echo "  fmt            - Format code"
+	@echo "  lint           - Lint code"
+	@echo "  run            - Run the application"
+	@echo "  dev            - Run with live reload"
+	{{- if .HasDocker}}
+	@echo "  docker-build   - Build Docker image"
+	@echo "  docker-run     - Run Docker container"
+	@echo "  docker-compose-up   - Start with docker-compose"
+	@echo "  docker-compose-down - Stop docker-compose services"
+	{{- end}}
+	@echo "  install-tools  - Install development tools"
+	{{- if hasFeature "API Documentation"}}
+	@echo "  swagger        - Generate Swagger documentation"
+	{{- end}}
+	{{- if .DatabaseType}}
+	@echo "  migrate-up     - Run database migrations"
+	@echo "  migrate-down   - Rollback database migrations"
+	{{- end}}
+	@echo "  help           - Show this help message"
+
+/// README.md ///
+# {{.ProjectName}}
+
+{{.ProjectName}} is a REST API built with Go, generated using GoCrafter.
+
+## Features
+
+- ✅ REST API with Gin framework
+- ✅ Structured logging with Logrus
+- ✅ Environment-based configuration
+- ✅ Graceful shutdown
+- ✅ Health check endpoints
+{{- if .DatabaseType}}
+- ✅ {{.DatabaseType | title}} database integration
+{{- end}}
+{{- if .CacheType}}
+- ✅ {{.CacheType | title}} caching
+{{- end}}
+{{- if hasFeature "Authentication"}}
+- ✅ JWT authentication  
+{{- end}}
+{{- if hasFeature "API Documentation"}}
+- ✅ Swagger API documentation
+{{- end}}
+{{- if .HasDocker}}
+- ✅ Docker support
+{{- end}}
+{{- if .HasKubernetes}}
+- ✅ Kubernetes manifests
+{{- end}}
+
+## Getting Started
+
+### Prerequisites
+
+- Go 1.21 or higher
+{{- if .DatabaseType}}
+- {{.DatabaseType | title}} database
+{{- end}}
+{{- if .CacheType}}
+- {{.CacheType | title}} server
+{{- end}}
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd {{.ProjectName}}
+```
+
+2. Install dependencies:
+```bash
+go mod download
+```
+
+3. Copy environment variables:
+```bash
+cp .env.example .env
+```
+
+4. Update the `.env` file with your configuration.
+
+5. Run the application:
+```bash
+make run
+```
+
+The server will start on `http://localhost:8080`
+
+## API Endpoints
+
+### Health Check
+- `GET /health` - Health check endpoint
+
+### Users (Example)
+- `GET /api/v1/users` - Get all users
+- `POST /api/v1/users` - Create a new user
+- `GET /api/v1/users/:id` - Get user by ID
+- `PUT /api/v1/users/:id` - Update user
+- `DELETE /api/v1/users/:id` - Delete user
+
+{{- if hasFeature "API Documentation"}}
+### API Documentation
+- `GET /swagger/index.html` - Swagger UI
+{{- end}}
+
+## Configuration
+
+The application uses environment variables for configuration:
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `ENVIRONMENT` | Application environment | `development` |
+| `PORT` | Server port | `8080` |
+| `LOG_LEVEL` | Log level | `info` |
+{{- if .DatabaseType}}
+| `DB_HOST` | Database host | `localhost` |
+| `DB_PORT` | Database port | `{{- if eq .DatabaseType "postgres"}}5432{{- else if eq .DatabaseType "mysql"}}3306{{- else}}3306{{- end}}` |
+| `DB_USER` | Database user | `{{- if eq .DatabaseType "postgres"}}postgres{{- else}}root{{- end}}` |
+| `DB_PASSWORD` | Database password | `` |
+| `DB_NAME` | Database name | `{{.PackageName}}` |
+{{- end}}
+
+## Development
+
+### Running Tests
+```bash
+make test
+```
+
+### Building the Application
+```bash
+make build
+```
+
+### Linting
+```bash
+make lint
+```
+
+### Running with Docker
+```bash
+make docker-run
+```
+
+## Project Structure
+
+```
+{{.ProjectName}}/
+├── cmd/
+│   └── main.go          # Application entry point
+├── internal/
+│   ├── config/          # Configuration management
+│   ├── handler/         # HTTP handlers
+│   ├── middleware/      # HTTP middleware
+│   ├── model/           # Data models
+│   ├── repository/      # Data access layer
+│   └── service/         # Business logic
+├── pkg/                 # Public packages
+├── docs/                # Documentation
+├── scripts/             # Build and deployment scripts
+├── .env.example         # Environment variables template
+├── Dockerfile           # Docker configuration
+├── Makefile            # Build automation
+└── README.md           # This file
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests for your changes
+5. Run tests and ensure they pass
+6. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+/// cmd/main.go ///
+package main
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"{{.ModuleName}}/internal/config"
+	"{{.ModuleName}}/internal/handler"
+	"{{.ModuleName}}/internal/middleware"
+	{{- if .DatabaseType}}
+	"{{.ModuleName}}/internal/database"
+	{{- end}}
+	{{- if .CacheType}}
+	"{{.ModuleName}}/internal/cache"
+	{{- end}}
+
+	"github.com/gin-gonic/gin"
+	gl "github.com/kubex-ecosystem/gocrafter/logger"
+
+	{{- if hasFeature "API Documentation"}}
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+	_ "{{.ModuleName}}/api/swagger"
+	{{- end}}
+)
+
+// @title {{.ProjectName}} API
+// @version 1.0
+// @description This is the {{.ProjectName}} API server.
+// @termsOfService http://swagger.io/terms/
+
+// @contact.name API Support
+// @contact.url http://www.swagger.io/support
+// @contact.email support@swagger.io
+
+// @license.name Apache 2.0
+// @license.url http://www.apache.org/licenses/LICENSE-2.0.html
+
+// @host localhost:8080
+// @BasePath /api/v1
+func main() {
+	// Load configuration
+	cfg, err := config.Load()
+	if err != nil {
+		log.Fatalf("Failed to load configuration: %v", err)
+	}
+
+	// Setup logger
+	setupLogger(cfg)
+
+	// Setup Gin mode
+	if cfg.Environment == "production" {
+		gin.SetMode(gin.ReleaseMode)
+	}
+
+	{{- if .DatabaseType}}
+	// Initialize database
+	db, err := database.Initialize(cfg)
+	if err != nil {
+		gl.Log("fatal", "Failed to initialize database: %v", err)
+	}
+	defer database.Close(db)
+	{{- end}}
+
+	{{- if .CacheType}}
+	// Initialize cache
+	cacheClient, err := cache.Initialize(cfg)
+	if err != nil {
+		gl.Log("fatal", "Failed to initialize cache: %v", err)
+	}
+	defer cache.Close(cacheClient)
+	{{- end}}
+
+	// Create dependencies
+	deps := &handler.Dependencies{
+		Config: cfg,
+		{{- if .DatabaseType}}
+		DB:     db,
+		{{- end}}
+		{{- if .CacheType}}
+		Cache:  cacheClient,
+		{{- end}}
+	}
+
+	// Setup router
+	router := setupRouter(deps)
+
+	// Create server
+	srv := &http.Server{
+		Addr:         ":" + cfg.Port,
+		Handler:      router,
+		ReadTimeout:  time.Duration(cfg.ReadTimeout) * time.Second,
+		WriteTimeout: time.Duration(cfg.WriteTimeout) * time.Second,
+		IdleTimeout:  time.Duration(cfg.IdleTimeout) * time.Second,
+	}
+
+	// Start server in a goroutine
+	go func() {
+		gl.Log("info", "Starting server on port %s", cfg.Port)
+		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			gl.Log("fatal", "Failed to start server: %v", err)
+		}
+	}()
+
+	// Wait for interrupt signal to gracefully shutdown the server
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	gl.Log("info", "Shutting down server...")
+
+	// Give the server 30 seconds to finish handling requests
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	if err := srv.Shutdown(ctx); err != nil {
+		gl.Log("fatal", "Server forced to shutdown: %v", err)
+	}
+
+	gl.Log("info", "Server stopped")
+}
+
+func setupRouter(deps *handler.Dependencies) *gin.Engine {
+	router := gin.New()
+
+	// Middleware
+	router.Use(middleware.Logger())
+	router.Use(middleware.Recovery())
+	{{- if hasFeature "CORS"}}
+	router.Use(middleware.CORS())
+	{{- end}}
+	{{- if hasFeature "Rate Limiting"}}
+	router.Use(middleware.RateLimit())
+	{{- end}}
+
+	// Health check endpoint
+	router.GET("/health", handler.HealthCheck(deps))
+
+	{{- if hasFeature "API Documentation"}}
+	// Swagger documentation
+	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	{{- end}}
+
+	// API routes
+	v1 := router.Group("/api/v1")
+	{
+		// Initialize handlers
+		h := handler.NewHandlers(deps)
+
+		// Example routes
+		v1.GET("/users", h.GetUsers)
+		v1.POST("/users", h.CreateUser)
+		v1.GET("/users/:id", h.GetUser)
+		v1.PUT("/users/:id", h.UpdateUser)
+		v1.DELETE("/users/:id", h.DeleteUser)
+	}
+
+	return router
+}
+
+func setupLogger(cfg *config.Config) {
+	if cfg.Environment == "development" {
+		gl.SetDebug(true)
+	}
+}
+
+/// go.mod ///
+module "{{.ModuleName}}"
+
+go 1.24.4
+
+require (
+	github.com/gin-gonic/gin v1.9.1
+	github.com/joho/godotenv v1.5.1
+	github.com/kubex-ecosystem/logz v1.3.0
+	{{- if .DatabaseType}}
+	{{- if eq .DatabaseType "postgres"}}
+	github.com/lib/pq v1.10.9
+	gorm.io/driver/postgres v1.5.4
+	{{- else if eq .DatabaseType "mysql"}}
+	github.com/go-sql-driver/mysql v1.7.1
+	gorm.io/driver/mysql v1.5.2
+	{{- else if eq .DatabaseType "mongodb"}}
+	go.mongodb.org/mongo-driver v1.13.1
+	{{- else if eq .DatabaseType "sqlite"}}
+	gorm.io/driver/sqlite v1.5.4
+	{{- end}}
+	{{- if ne .DatabaseType "mongodb"}}
+	gorm.io/gorm v1.25.5
+	{{- end}}
+	{{- end}}
+	{{- if .CacheType}}
+	{{- if eq .CacheType "redis"}}
+	github.com/redis/go-redis/v9 v9.3.0
+	{{- end}}
+	{{- end}}
+	{{- if hasFeature "Authentication"}}
+	github.com/golang-jwt/jwt/v5 v5.2.0
+	{{- end}}
+	{{- if hasFeature "API Documentation"}}
+	github.com/swaggo/swag v1.16.2
+	github.com/swaggo/gin-swagger v1.6.0
+	github.com/swaggo/files v1.0.1
+	{{- end}}
+	{{- if hasFeature "Rate Limiting"}}
+	github.com/ulule/limiter/v3 v3.11.2
+	{{- end}}
+)
+
+/// internal/config/config.go ///
+package config
+
+import (
+	"os"
+	"strconv"
+
+	"github.com/joho/godotenv"
+)
+
+// Config holds the application configuration
+type Config struct {
+	Environment  string
+	Port         string
+	LogLevel     string
+	ReadTimeout  int
+	WriteTimeout int
+	IdleTimeout  int
+
+	{{- if .DatabaseType}}
+	// Database configuration
+	DatabaseURL      string
+	DatabaseHost     string
+	DatabasePort     string
+	DatabaseUser     string
+	DatabasePassword string
+	DatabaseName     string
+	DatabaseSSLMode  string
+	{{- end}}
+
+	{{- if .CacheType}}
+	// Cache configuration
+	{{- if eq .CacheType "redis"}}
+	RedisURL      string
+	RedisPassword string
+	RedisDB       int
+	{{- end}}
+	{{- end}}
+
+	{{- if hasFeature "Authentication"}}
+	// JWT configuration
+	JWTSecret     string
+	JWTExpiration int
+	{{- end}}
+}
+
+// Load loads the configuration from environment variables
+func Load() (*Config, error) {
+	// Load .env file if it exists
+	_ = godotenv.Load()
+
+	config := &Config{
+		Environment:  getEnv("ENVIRONMENT", "development"),
+		Port:         getEnv("PORT", "8080"),
+		LogLevel:     getEnv("LOG_LEVEL", "info"),
+		ReadTimeout:  getEnvAsInt("READ_TIMEOUT", 10),
+		WriteTimeout: getEnvAsInt("WRITE_TIMEOUT", 10),
+		IdleTimeout:  getEnvAsInt("IDLE_TIMEOUT", 60),
+
+		{{- if .DatabaseType}}
+		// Database
+		DatabaseURL:      getEnv("DATABASE_URL", ""),
+		DatabaseHost:     getEnv("DB_HOST", "localhost"),
+		DatabasePort:     getEnv("DB_PORT", "{{- if eq .DatabaseType "postgres"}}5432{{- else if eq .DatabaseType "mysql"}}3306{{- else if eq .DatabaseType "mongodb"}}27017{{- else}}3306{{- end}}"),
+		DatabaseUser:     getEnv("DB_USER", "{{- if eq .DatabaseType "postgres"}}postgres{{- else}}root{{- end}}"),
+		DatabasePassword: getEnv("DB_PASSWORD", ""),
+		DatabaseName:     getEnv("DB_NAME", "{{.PackageName}}"),
+		DatabaseSSLMode:  getEnv("DB_SSL_MODE", "disable"),
+		{{- end}}
+
+		{{- if .CacheType}}
+		{{- if eq .CacheType "redis"}}
+		// Redis
+		RedisURL:      getEnv("REDIS_URL", "redis://localhost:6379"),
+		RedisPassword: getEnv("REDIS_PASSWORD", ""),
+		RedisDB:       getEnvAsInt("REDIS_DB", 0),
+		{{- end}}
+		{{- end}}
+
+		{{- if hasFeature "Authentication"}}
+		// JWT
+		JWTSecret:     getEnv("JWT_SECRET", "your-secret-key-change-this-in-production"),
+		JWTExpiration: getEnvAsInt("JWT_EXPIRATION", 3600), // 1 hour
+		{{- end}}
+	}
+
+	return config, nil
+}
+
+// getEnv gets an environment variable with a default value
+func getEnv(key, defaultValue string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return defaultValue
+}
+
+// getEnvAsInt gets an environment variable as integer with a default value
+func getEnvAsInt(key string, defaultValue int) int {
+	if value := os.Getenv(key); value != "" {
+		if intValue, err := strconv.Atoi(value); err == nil {
+			return intValue
+		}
+	}
+	return defaultValue
+}
+
+/// template.json ///
+{
+  "name": "api-rest",
+  "description": "REST API server with HTTP endpoints and modern Go practices",
+  "version": "1.0.0",
+  "author": "GoCrafter Team",
+  "tags": ["api", "rest", "http", "server", "web"],
+  "features": [
+    "HTTP server with Gin framework",
+    "Structured logging",
+    "Environment configuration",
+    "Database integration ready",
+    "Middleware support",
+    "Health check endpoints",
+    "Graceful shutdown",
+    "Docker support",
+    "Makefile for common tasks",
+    "CI/CD workflows"
+  ]
+}
